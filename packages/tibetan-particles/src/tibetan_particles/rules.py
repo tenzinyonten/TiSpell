@@ -15,10 +15,24 @@ from typing import Dict, FrozenSet, Tuple
 SAFE_WHITELIST = frozenset({"ཤིན་ཏུ", "ཀུན་ཏུ", "རྟག་ཏུ", "ཡོངས་སུ", "རབ་ཏུ", "མངོན་སུམ", "ཕ་རོལ་ཏུ"})
 
 
+# Syllables with an invisible second suffix ད (ད་དྲག), so they take the particle for either the
+# written final letter (ཀུན་གྱི) or ད (ཀུན་ཀྱི). Non-verbs only; verbs are too inconsistent.
+# https://github.com/eroux/tibetan-spellchecker/blob/master/doc/second-suffix-da.md
+DA_DRAG = frozenset("""ཀུན ཤིན འོན དཀྱིལ མགུར རྒྱལ ངན མཇལ དལ དོན གདོན པར པུར དབྱར བཙན རྩལ ཟན ཡུན ལན""".split())
+
+
 @dataclass(frozen=True)
 class Variant:
     forms: FrozenSet[str]          # forms of the particle this variant looks for
     table: Dict[str, str]          # final letter of the syllable before -> the form it calls for
+
+    def accepted(self, syllable, letter):
+        """The forms that are right after `syllable` (final letter `letter`). A ད་དྲག syllable also
+        accepts the form for ད, so neither is rewritten into the other."""
+        forms = {self.table[letter]}
+        if syllable in DA_DRAG and "ད" in self.table:
+            forms.add(self.table["ད"])
+        return forms
 
     @property
     def regex(self):

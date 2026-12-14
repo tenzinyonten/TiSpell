@@ -44,3 +44,7 @@ transliteration: at least two syllables with a mark only Sanskrit uses, or one t
 between a matching pair of quotation marks (“…” ‘…’ «…» 「…」 『…』 "…" ༺…༻). Detection is deliberately
 conservative, and quotation marked only with ཞེས / ཅེས and no bracket is not detected. With `protect=False`
 (the default) the output equals `fix_particles`.
+
+## ད་དྲག (invisible second suffix ད)
+
+Some non-verb syllables (ཀུན ཤིན འོན དོན རྒྱལ རྩལ ཡུན ལན and the others in `DA_DRAG` in `rules.py`) carry an unwritten ད. After them the particle for the written final letter (ཀུན་གྱི) and the particle for ད (ཀུན་ཀྱི) are both accepted, so neither is rewritten into the other. A form that fits neither is still fixed. Verbs are not covered: their ད་དྲག is optional and inconsistent. Source: https://github.com/eroux/tibetan-spellchecker/blob/master/doc/second-suffix-da.md

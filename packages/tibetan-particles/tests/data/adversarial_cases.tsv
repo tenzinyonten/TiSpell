@@ -54,3 +54,8 @@ lexical_lookalike	ཆིང་རིགས་ཀྱི་དྲི་མ་ས�
 lexical_lookalike	སྨན་ཆིང་དང་རྩི་སྨན་གྱི་ཕན་ཡོན།	སྨན་ཆིང་ noun phrase; རྩི་སྨན་གྱི correct
 lexical_lookalike	ཤིང་གི་མེ་ཏོག་དང་འབྲས་བུ་སྨིན།	ཤིང་གི then a coordinate noun phrase
 lexical_lookalike	ཆིང་གི་ཚོང་ཁང་དུ་མི་མང་པོ་འདུག	ཆིང་གི then ཚོང་ཁང and དུ
+lexical_lookalike	དང་བྱང་ཆུབ་ཤིང་གི་ལོ་མའི་ཡལ་ག	ཤིང (bodhi tree) noun, not a converb
+lexical_lookalike	ཁན་གྱིས་ཕྱག་ཤིང་ས་ལ་རྡེབ་པའི་སྒྲ།	ཕྱག་ཤིང (a wooden rod) noun
+lexical_lookalike	བདག་མེད་ཤིང་རྒྱུར་བརྩིས་པ།	ཤིང་རྒྱུ (wood, fuel) noun
+lexical_lookalike	སེམས་ཅན་ཀུན་ཀྱི་བདེ་བ་དང་དོན་ཀྱི་གནད།	ཀུན and དོན carry an invisible ད, so ཀྱི is right as well as གྱི
+lexical_lookalike	སེམས་ཅན་ཀུན་གྱི་བདེ་བ་དང་དོན་གྱི་གནད།	ཀུན and དོན with གྱི (the written ན/ན letter)
